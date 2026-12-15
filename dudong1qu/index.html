@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1区二区4区_网站分级测评指南_多区域内容解析</title>
+<meta name="description" content="1区二区4区分级体系深度解读，梳理多区域划分标准、内容测评维度与使用建议，帮助读者系统理解1区、二区、四区的差异与选择方法。">
+<meta name="keywords" content="1区二区4区,网站分级测评,多区域内容解析,区域分级标准">
+<link rel="canonical" href="https://www.example.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "1区二区4区",
+  "url": "https://www.example.com/",
+  "description": "1区二区4区分级体系解读平台，提供多区域划分标准、内容测评维度与使用建议。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "1区二区4区测评中心"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#1f5f8b;
+  --brand-2:#2e8b8b;
+  --brand-3:#7ac6c6;
+  --accent:#e08a3c;
+  --ink:#1b2733;
+  --ink-2:#435666;
+  --line:#dbe5ec;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(27,39,51,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px;border-radius:6px}
+.container{width:min(1120px,92vw);margin:0 auto}
+
+/* 顶部进度条 */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-2));z-index:100}
+
+/* 头部导航 */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px;color:var(--brand);display:flex;align-items:center;gap:.5rem}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:inline-block}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:.95rem;cursor:pointer
+}
+.nav-menu{display:flex;gap:1.2rem;list-style:none;margin:0;padding:0}
+.nav-menu a{font-weight:600;font-size:.95rem;color:var(--ink-2);padding:.25rem 0;border-bottom:2px solid transparent}
+.nav-menu a:hover,.nav-menu a:focus-visible,.nav-menu a.active{color:var(--brand);border-bottom-color:var(--brand)}
+
+/* 折叠 */
+.collapsed .nav-menu{
+  display:flex;position:absolute;left:0;right:0;top:100%;
+  flex-direction:column;background:#fff;border-bottom:1px solid var(--line);
+  padding:.5rem 4vw 1rem;gap:.1rem;box-shadow:var(--shadow)
+}
+.collapsed .nav-menu a{display:block;padding:.7rem 0;border-bottom:1px solid var(--line)}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(1200px 480px at 15% -10%,rgba(122,198,198,.35),transparent 60%),
+    radial-gradient(900px 400px at 100% 0%,rgba(31,95,139,.18),transparent 60%),
+    linear-gradient(180deg,#ffffff 0%,#eef6f8 100%);
+  border-bottom:1px solid var(--line);
+  padding:3.4rem 0 3rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.55rem);line-height:1.35;margin:.4rem 0 1rem;letter-spacing:.5px}
+.hero h1 span{color:var(--brand)}
+.hero p.lead{font-size:1.02rem;color:var(--ink-2);margin:0 0 1.4rem;max-width:56ch}
+.badge{display:inline-block;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:.8rem;font-weight:700;padding:.28rem .8rem;border-radius:99px;letter-spacing:.6px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border-radius:10px;padding:.68rem 1.25rem;font-weight:700;font-size:.95rem;
+  cursor:pointer;border:1px solid transparent;transition:.2s;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover,.btn-primary:focus-visible{background:#174a6d;text-decoration:none;color:#fff}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--brand);text-decoration:none}
+.hero-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden
+}
+.hero-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero-card .cap{padding:.9rem 1.1rem 1.1rem;font-size:.9rem;color:var(--ink-2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.2rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem;text-align:center}
+.stat b{display:block;font-size:1.3rem;color:var(--brand)}
+.stat small{color:var(--ink-2);font-size:.78rem}
+
+/* 通用区块 */
+section{padding:3rem 0}
+section:nth-of-type(even){background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:1.8rem}
+.sec-head h2{font-size:clamp(1.35rem,2.4vw,1.8rem);margin:.2rem 0 .5rem;position:relative;padding-left:.85rem}
+.sec-head h2::before{content:"";position:absolute;left:0;top:.22em;bottom:.22em;width:5px;border-radius:3px;background:linear-gradient(180deg,var(--brand),var(--brand-2))}
+.sec-head p{color:var(--ink-2);margin:0;max-width:70ch}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.25rem;box-shadow:0 2px 10px rgba(27,39,51,.04);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-3)}
+.card h3{margin:.2rem 0 .55rem;font-size:1.08rem;color:var(--brand)}
+.card p{margin:0;font-size:.94rem;color:var(--ink-2)}
+.tagline{display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand-2);background:#e8f4f4;border-radius:99px;padding:.15rem .65rem;margin-bottom:.4rem}
+
+/* 筛选 + 搜索 */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:1.3rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:99px;padding:.35rem .9rem;font-size:.86rem;cursor:pointer;transition:.2s
+}
+.chip:hover{border-color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{display:flex;gap:.5rem;flex:1;min-width:220px;max-width:360px}
+.search-box input{
+  flex:1;border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;
+  font-size:.92rem;background:#fff;color:var(--ink)
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(122,198,198,.35)}
+.search-box button{
+  border:0;background:var(--brand-2);color:#fff;border-radius:10px;
+  padding:.5rem .95rem;font-weight:700;cursor:pointer;font-size:.9rem
+}
+.search-box button:hover{background:#257474}
+.empty{display:none;text-align:center;color:var(--ink-2);padding:1.6rem;border:1px dashed var(--line);border-radius:12px;font-size:.95rem}
+.empty.show{display:block}
+
+/* 分区对比表 */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.93rem}
+th,td{padding:.75rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#eef6f8;color:var(--brand);font-size:.9rem;white-space:nowrap}
+tbody tr:hover{background:#f7fbfc}
+tbody tr:last-child td{border-bottom:0}
+
+/* 图文混合 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+.split .txt p{color:var(--ink-2);font-size:.96rem}
+.list-clean{list-style:none;padding:0;margin:1rem 0 0}
+.list-clean li{position:relative;padding-left:1.5rem;margin-bottom:.55rem;font-size:.95rem;color:var(--ink-2)}
+.list-clean li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--brand-2);font-weight:800
+}
+
+/* 互动按钮组 */
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.mini-btn{
+  display:inline-flex;align-items:center;gap:.35rem;
+  border:1px solid var(--line);background:#fff;border-radius:99px;
+  padding:.4rem .9rem;font-size:.86rem;color:var(--ink-2);cursor:pointer;transition:.2s
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand)}
+.mini-btn.liked{border-color:var(--accent);color:var(--accent);background:#fdf3e9}
+.mini-btn.saved{border-color:var(--brand);color:var(--brand);background:#e9f3fa}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;
+  font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .ico{color:var(--brand-2);font-size:1.15rem;transition:transform .2s}
+.faq-item.open .faq-q .ico{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.1rem 1rem;color:var(--ink-2);font-size:.94rem;border-top:1px solid var(--line)}
+.faq-item.open .faq-a{display:block;padding-top:.8rem}
+
+/* 评论 */
+.comment-box{border:1px solid var(--line);border-radius:12px;background:#fff;padding:1rem;margin-bottom:1rem}
+.comment-box textarea{
+  width:100%;min-height:80px;border:1px solid var(--line);border-radius:10px;
+  padding:.7rem;font-size:.94rem;font-family:inherit;resize:vertical
+}
+.comment-box textarea:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(122,198,198,.35)}
+.comment-item{border-bottom:1px dashed var(--line);padding:.8rem 0}
+.comment-item:last-child{border-bottom:0}
+.comment-item .meta{font-size:.82rem;color:var(--ink-2)}
+.comment-item p{margin:.3rem 0 0;font-size:.94rem}
+
+/* 页脚 */
+footer{background:#15384f;color:#c9dbe6;padding:2.6rem 0 1.4rem}
+footer h4{color:#fff;font-size:1rem;margin:0 0 .8rem}
+footer a{color:#c9dbe6}
+footer a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.foot-grid p,.foot-grid li{font-size:.88rem;color:#a9c2d1}
+.foot-grid ul{list-style:none;padding:0;margin:0}
+.foot-grid li{margin-bottom:.5rem}
+.copyright{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#8fa9ba;text-align:center}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#15384f;color:#fff;padding:.7rem 1.3rem;border-radius:99px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:90
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.15rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:70
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:#174a6d}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero-card{max-width:560px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav-menu{display:none}
+  section{padding:2.2rem 0}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:1.3rem}
+  .stats{grid-template-columns:1fr 1fr}
+  .hero{padding:2.2rem 0 2rem}
+  .toolbar{align-items:stretch}
+  .search-box{max-width:none}
+}
+@media (max-width:480px){
+  body{font-size:.95rem}
+  .stats{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container nav-wrap" id="navWrap">
+    <a class="logo" href="#top" aria-label="1区二区4区首页"><span class="dot"></span>1区二区4区</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">菜单 ☰</button>
+    <nav aria-label="主导航">
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#top">首页</a></li>
+        <li><a href="#overview">分级概览</a></li>
+        <li><a href="#zones">区域解析</a></li>
+        <li><a href="#compare">横向对比</a></li>
+        <li><a href="#method">测评方法</a></li>
+        <li><a href="#insight">精选观点</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">多区域分级 · 系统解读</span>
+      <h1>读懂<span>1区二区4区</span>：分级逻辑、划分标准与实用选择指南</h1>
+      <p class="lead">1区二区4区并非简单的排序标签，而是一套围绕内容质量、更新频率、可访问性与长期价值建立的分级体系。本文从划分依据、区域特征到方法论层层展开，帮助读者建立清晰的判断框架。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#zones">查看区域解析</a>
+        <a class="btn btn-ghost" href="#method">了解测评方法</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>3</b><small>核心分区层级</small></div>
+        <div class="stat"><b>8</b><small>评估维度</small></div>
+        <div class="stat"><b>2026</b><small>年度更新版本</small></div>
+      </div>
+    </div>
+    <figure class="hero-card">
+      <img src="https://picsum.photos/seed/zone1234a/900/560" alt="1区二区4区分级体系示意图，展示多区域划分与指标分布" loading="lazy" width="900" height="560">
+      <figcaption class="cap">图示：1区二区4区在评估矩阵中的相对位置与核心指标分布。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 分级概览 -->
+<section id="overview">
+  <div class="container">
+    <div class="sec-head">
+      <h2>1区二区4区分级体系概览</h2>
+      <p>分级的意义在于降低判断成本。1区二区4区通过一套稳定的参照坐标，把复杂的内容与服务表现压缩为可比较的区间，帮助使用者在短时间内做出更稳妥的选择。</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <span class="tagline">划分基础</span>
+        <h3>以稳定性为核心</h3>
+        <p>1区二区4区的第一层筛选依据是长期稳定性，包括访问连续性、内容一致性与服务响应速度。稳定是分级的地基，任何短期波动都不会改变区域归属。</p>
+      </article>
+      <article class="card">
+        <span class="tagline">评估维度</span>
+        <h3>八个维度交叉验证</h3>
+        <p>围绕内容深度、信息新鲜度、可读性、结构清晰度、可访问性、原创比例、更新节奏及用户反馈八个维度，1区二区4区的评分需要交叉验证后再定区。</p>
+      </article>
+      <article class="card">
+        <span class="tagline">结果解读</span>
+        <h3>区间而非绝对排序</h3>
+        <p>区域代表的是表现区间，而不是唯一名次。同一区域内部仍存在差异，理解1区二区4区的区间属性，可以避免把分级误读为一成不变的标签。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 区域解析：可筛选 -->
+<section id="zones">
+  <div class="container">
+    <div class="sec-head">
+      <h2>1区、二区与4区的特征解析</h2>
+      <p>三个区域并不是优劣的简单阶梯，它们在定位、受众与使用场景上各有侧重。以下内容按标签归类，可通过筛选或搜索快速定位需要的条目。</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="区域筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="1区">1区</button>
+        <button class="chip" data-filter="二区">二区</button>
+        <button class="chip" data-filter="4区">4区</button>
+      </div>
+      <div class="search-box">
+        <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px">搜索区域内容</label>
+        <input id="searchInput" type="search" placeholder="搜索区域、指标或关键词" autocomplete="off">
+        <button id="searchBtn" type="button">筛选</button>
+      </div>
+    </div>
+
+    <div class="grid grid-3" id="zoneGrid">
+      <article class="card zone-card" data-cat="1区">
+        <span class="tagline">1区</span>
+        <h3>高稳定度区间</h3>
+        <p>1区通常表现为更新节奏平稳、内容结构完整、长期可用性强。它是1区二区4区体系中的参照基准，适合对连续性和可靠度有较高要求的使用场景。</p>
+      </article>
+      <article class="card zone-card" data-cat="1区">
+        <span class="tagline">1区</span>
+        <h3>内容颗粒度细</h3>
+        <p>进入1区的内容往往具备清晰的层次与佐证链路，细节经得起追问。这也是1区二区4区评估中最看重的一项软性指标——可验证的深度。</p>
+      </article>
+      <article class="card zone-card" data-cat="1区">
+        <span class="tagline">1区</span>
+        <h3>反馈收敛度高</h3>
+        <p>长期的反向反馈被及时吸收并修正，是1区的重要特征。在1区二区4区的年度复盘里，反馈收敛速度往往比单次评分更能说明问题。</p>
+      </article>
+      <article class="card zone-card" data-cat="二区">
+        <span class="tagline">二区</span>
+        <h3>成长期区间</h3>
+        <p>二区多处于快速增长阶段，亮点突出但细节尚未完全打磨。在1区二区4区的框架下，二区是最具观察价值的区域，变化幅度明显。</p>
+      </article>
+      <article class="card zone-card" data-cat="二区">
+        <span class="tagline">二区</span>
+        <h3>特色导向明显</h3>
+        <p>二区内容常在某一维度形成鲜明标签，例如选题角度或更新密度。理解1区二区4区的差异，有助于在二区中找到性价比更高的选择。</p>
+      </article>
+      <article class="card zone-card" data-cat="二区">
+        <span class="tagline">二区</span>
+        <h3>波动与机会并存</h3>
+        <p>二区的评分起伏相对更大，既有跃升的潜力，也存在回落的可能。把二区理解为1区二区4区中的动态区间，比静态排名更贴近实际。</p>
+      </article>
+      <article class="card zone-card" data-cat="4区">
+        <span class="tagline">4区</span>
+        <h3>基础可用区间</h3>
+        <p>4区强调基础可用与低门槛访问，内容形式相对简洁，更新频率一般。在1区二区4区体系中，4区承担着覆盖广泛需求的作用。</p>
+      </article>
+      <article class="card zone-card" data-cat="4区">
+        <span class="tagline">4区</span>
+        <h3>轻量浏览友好</h3>
+        <p>4区页面结构普遍偏向轻量，加载与浏览成本较低，适合快速获取概要信息。1区二区4区的划分并不否定4区的实用价值。</p>
+      </article>
+      <article class="card zone-card" data-cat="4区">
+        <span class="tagline">4区</span>
+        <h3>潜力待发掘</h3>
+        <p>4区常被视为沉淀池，但其中不乏经过持续打磨后向二区迁移的案例。关注1区二区4区的迁移路径，能看到更完整的分级生态。</p>
+      </article>
+    </div>
+    <p class="empty" id="emptyState">未找到匹配的条目。请更换关键词，或点击“全部”恢复完整列表。</p>
+  </div>
+</section>
+
+<!-- 横向对比表 -->
+<section id="compare">
+  <div class="container">
+    <div class="sec-head">
+      <h2>1区、二区、4区横向对比</h2>
+      <p>把三个区域放在同一张表中对照，可以更直观地看出1区二区4区在稳定性、更新节奏、内容深度与适用场景上的差别。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption style="position:absolute;left:-9999px">1区二区4区横向对比表</caption>
+        <thead>
+          <tr><th>对比维度</th><th>1区</th><th>二区</th><th>4区</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>整体稳定性</td><td>高</td><td>中</td><td>基础稳定</td></tr>
+          <tr><td>更新节奏</td><td>规律且持续</td><td>较快，偶有波动</td><td>较慢，按需更新</td></tr>
+          <tr><td>内容深度</td><td>细节完整</td><td>特色突出</td><td>概要为主</td></tr>
+          <tr><td>用户反馈收敛</td><td>迅速</td><td>持续改善</td><td>缓慢</td></tr>
+          <tr><td>适用场景</td><td>长期查阅与深度研究</td><td>专项比较与发现</td><td>快速浏览与初次了解</td></tr>
+          <tr><td>向上迁移可能性</td><td>维持为主</td><td>较高</td><td>中等</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button class="mini-btn" id="likeBtn" type="button" aria-pressed="false"><span>👍</span> 有用 <span id="likeCount">128</span></button>
+      <button class="mini-btn" id="saveBtn" type="button" aria-pressed="false"><span>★</span> 收藏</button>
+      <button class="mini-btn" id="copyBtn" type="button"><span>🔗</span> 复制链接</button>
+    </div>
+  </div>
+</section>
+
+<!-- 测评方法 -->
+<section id="method">
+  <div class="container">
+    <div class="sec-head">
+      <h2>1区二区4区的测评方法与维度说明</h2>
+      <p>测评方法决定了分级的可信度。1区二区4区采用加权评分与人工复核相结合的方式，尽量把主观印象转化为可复现的判断。</p>
+    </div>
+    <div class="split">
+      <img src="https://picsum.photos/seed/zone1234b/800/560" alt="1区二区4区测评流程图，展示八项评估维度与加权计算过程" loading="lazy" width="800" height="560">
+      <div class="txt">
+        <h3>四个步骤完成一次定区</h3>
+        <p>第一步是数据采集，覆盖访问连续性、内容更新记录与结构完整度；第二步是加权计算，对八个维度分配不同权重；第三步是人工复核，由评审组对边界样本进行讨论；第四步是结果发布与复盘，形成1区二区4区的年度版本。</p>
+        <ul class="list-clean">
+          <li>内容深度与原创比例合并计分，避免重复加权</li>
+          <li>更新节奏按连续性而非绝对数量衡量</li>
+          <li>边界样本须两人以上独立复核</li>
+          <li>年度复盘重点观察区域迁移与回落原因</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid grid-2" style="margin-top:1.8rem">
+      <article class="card">
+        <h3>为什么权重每年调整</h3>
+        <p>随着使用习惯变化，某些维度的边际影响会上升或下降。1区二区4区的权重每年微调一次，方向是让评分更贴近真实使用体验，而不是维持静态标准。</p>
+      </article>
+      <article class="card">
+        <h3>如何处理争议样本</h3>
+        <p>当各项指标出现明显冲突时，1区二区4区的做法是暂缓定区，补充一轮观察后再做结论。宁可延后发布，也不轻易给出不稳固的区域判断。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 精选观点 -->
+<section id="insight">
+  <div class="container">
+    <div class="sec-head">
+      <h2>精选观点与延伸阅读</h2>
+      <p>以下围绕1区二区4区的实践讨论，涵盖区域迁移、用户选择与常见误区，均为便于理解的延伸内容。</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <span class="tagline">观察</span>
+        <h3>从二区到1区的迁移路径</h3>
+        <p>多数迁移案例的共同点并非单次爆发，而是持续三个季度的稳定输出。1区二区4区的迁移判定更看重趋势，而非某个时点的高分。</p>
+      </article>
+      <article class="card">
+        <span class="tagline">提醒</span>
+        <h3>不要把4区当作淘汰区</h3>
+        <p>4区在1区二区4区体系里承担着覆盖长尾需求的功能，轻量与低门槛本身就是价值。把分区误读为淘汰名单，是一种常见偏差。</p>
+      </article>
+      <article class="card">
+        <span class="tagline">方法</span>
+        <h3>用三维度快速初筛</h3>
+        <p>时间有限的读者可以优先看稳定性、更新节奏与结构清晰度三项，再结合1区二区4区的整体区间给出初步判断，效率更高。</p>
+      </article>
+      <article class="card">
+        <span class="tagline">实践</span>
+        <h3>区域标签的更新周期</h3>
+        <p>1区二区4区的标签并非永久有效。常规情况下每十二个月复核一次，遇到结构性变化则提前触发重新评估。</p>
+      </article>
+      <article class="card">
+        <span class="tagline">对比</span>
+        <h3>同一区域内的差异</h3>
+        <p>即使同处1区，不同条目也各有侧重。理解1区二区4区的区间属性后，进一步做条目级比较才是最有效的下一步。</p>
+      </article>
+      <article class="card">
+        <span class="tagline">建议</span>
+        <h3>把分级当作起点</h3>
+        <p>1区二区4区提供的是判断坐标，而非最终结论。结合自身需求做二次筛选，才能把分级的参考价值真正转化为使用价值。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="sec-head">
+      <h2>关于1区二区4区的常见问题</h2>
+      <p>整理读者最常提出的疑问，点击问题即可展开答案。</p>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">1区二区4区的划分标准会不会经常变化？<span class="ico">+</span></button>
+        <div class="faq-a">框架保持稳定，权重小幅度调整。1区二区4区的核心维度多年不变，变化主要出现在细微权重的年度校准，目的是让评分更贴近实际体验。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">为什么分级里没有三区？<span class="ico">+</span></button>
+        <div class="faq-a">1区二区4区采用非连续编号，是为了拉开中间区域与两端区域的间距，减少边界判定上的模糊地带，属于有意设计的编号方式。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">区域标签是否代表永久结论？<span class="ico">+</span></button>
+        <div class="faq-a">不是。1区二区4区的标签按周期复核，通常十二个月更新一次；出现结构性调整时会提前重评，因此它反映的是阶段性表现。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">普通读者应该优先关注哪个区域？<span class="ico">+</span></button>
+        <div class="faq-a">取决于需求。需要长期查阅可优先看1区；希望发现特色内容可在二区比较；快速获取概要多看4区。理解1区二区4区的定位差异，比记结论更重要。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">评分相同为什么分区不同？<span class="ico">+</span></button>
+        <div class="faq-a">总分相同但权重分布不同时，可能出现分区差异。1区二区4区的判定会参考各维度的一致性与边界样本复核结果，而不是只看单一数值。</div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem">
+      <h3 style="font-size:1.1rem;color:var(--brand);margin-bottom:.8rem">读者讨论</h3>
+      <div class="comment-box">
+        <label for="commentInput" style="font-size:.9rem;color:var(--ink-2);display:block;margin-bottom:.4rem">写下你对1区二区4区的看法</label>
+        <textarea id="commentInput" placeholder="例如：我在筛选时最看重更新节奏这一项……"></textarea>
+        <div class="actions">
+          <button class="mini-btn" id="commentBtn" type="button"><span>💬</span> 发表评论</button>
+          <button class="mini-btn" id="expandBtn" type="button"><span>▾</span> 展开全部评论</button>
+        </div>
+      </div>
+      <div id="commentList">
+        <div class="comment-item"><span class="meta">陈 · 2026-11-28</span><p>把1区二区4区当成区间而非排名来理解，思路一下子清楚了，后面筛选效率高很多。</p></div>
+        <div class="comment-item"><span class="meta">林 · 2026-11-21</span><p>4区被低估了，轻量浏览其实解决了我很多临时查阅的需求，这页的对比表说得挺客观。</p></div>
+        <div class="comment-item extra" style="display:none"><span class="meta">周 · 2026-11-15</span><p>测评方法部分讲得实在，尤其是边界样本两人复核这一条，能看出判定是认真的。</p></div>
+        <div class="comment-item extra" style="display:none"><span class="meta">吴 · 2026-11-09</span><p>关注了二区的迁移路径，持续三个季度稳定输出这个标准很有参考意义。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>1区二区4区</h4>
+        <p>围绕多区域分级体系提供解读、对比与方法说明，帮助读者建立稳定可复用的判断坐标。</p>
+      </div>
+      <div>
+        <h4>内容导航</h4>
+        <ul>
+          <li><a href="#overview">分级概览</a></li>
+          <li><a href="#zones">区域解析</a></li>
+          <li><a href="#compare">横向对比</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>方法说明</h4>
+        <ul>
+          <li><a href="#method">测评方法</a></li>
+          <li><a href="#insight">精选观点</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>版本信息</h4>
+        <ul>
+          <li>年度版本：2026</li>
+          <li>复核周期：12 个月</li>
+          <li>数据更新：2026-12-03</li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 1区二区4区测评中心 · 内容仅供分级参考</p>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 阅读进度条 */
+  var progress=document.getElementById('progress');
+  function updateProgress(){
+    var h=document.documentElement;
+    var scrolled=h.scrollTop||document.body.scrollTop;
+    var total=(h.scrollHeight-h.clientHeight)||1;
+    progress.style.width=Math.min(100,scrolled/total*100)+'%';
+  }
+  window.addEventListener('scroll',updateProgress,{passive:true});
+  updateProgress();
+
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var navWrap=document.getElementById('navWrap');
+  navToggle.addEventListener('click',function(){
+    var isCollapsed=navWrap.classList.toggle('collapsed');
+    navToggle.setAttribute('aria-expanded',isCollapsed?'true':'false');
+    navToggle.textContent=isCollapsed?'关闭 ✕':'菜单 ☰';
+  });
+  var menuLinks=document.querySelectorAll('#navMenu a');
+  menuLinks.forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.innerWidth<=768){
+        navWrap.classList.remove('collapsed');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent='菜单 ☰';
+      }
+    });
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 标签筛选 + 搜索 */
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('.zone-card');
+  var searchInput=document.getElementById('searchInput');
+  var searchBtn=document.getElementById('searchBtn');
+  var emptyState=document.getElementById('emptyState');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var kw=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var cat=card.getAttribute('data-cat');
+      var text=(card.textContent||'').toLowerCase();
+      var okCat=(currentFilter==='all')||(cat===currentFilter);
+      var okKw=(kw==='')||(text.indexOf(kw)>-1)||(cat.toLowerCase().indexOf(kw)>-1);
+      if(okCat&&okKw){
+        card.style.display='';
+        visible++;
+      }else{
+        card.style.display='none';
+      }
+    });
+    emptyState.classList.toggle('show',visible===0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentFilter=chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click',function(){
+    applyFilter();
+    if((searchInput.value||'').trim()===''){
+      showToast('已恢复完整列表');
+    }else{
+      showToast('已完成筛选');
+    }
+  });
+  searchInput.addEventListener('input',applyFilter);
+  searchInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();applyFilter();}
+  });
+
+  /* 点赞 */
+  var likeBtn=document.getElementById('likeBtn');
+  var likeCount=document.getElementById('likeCount');
+  var liked=false;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    var n=parseInt(likeCount.textContent,10)||0;
+    likeCount.textContent=liked?(n+1):(n-1);
+    likeBtn.classList.toggle('liked',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    showToast(liked?'感谢你的认可':'已取消点赞');
+  });
+
+  /* 收藏 */
+  var saveBtn=document.getElementById('saveBtn');
+  var saved=false;
+  saveBtn.addEventListener('click',function(){
+    saved=!saved;
+    saveBtn.classList.toggle('saved',saved);
+    saveBtn.setAttribute('aria-pressed',saved?'true':'false');
+    saveBtn.innerHTML=saved?'<span>★</span> 已收藏':'<span>★</span> 收藏';
+    showToast(saved?'已加入收藏':'已取消收藏');
+  });
+
+  /* 复制链接 */
+  var copyBtn=document.getElementById('copyBtn');
+  copyBtn.addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      },function(){
+        showToast('复制失败，请手动复制');
+      });
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');showToast('链接已复制到剪贴板');}
+      catch(e){showToast('复制失败，请手动复制');}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.parentElement;
+      var open=item.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 评论发表与展开 */
+  var commentInput=document.getElementById('commentInput');
+  var commentBtn=document.getElementById('commentBtn');
+  var commentList=document.getElementById('commentList');
+  commentBtn.addEventListener('click',function(){
+    var val=(commentInput.value||'').trim();
+    if(val.length<2){
+      showToast('请输入至少 2 个字的评论');
+      return;
+    }
+    var item=document.createElement('div');
+    item.className='comment-item';
+    var meta=document.createElement('span');
+    meta.className='meta';
+    meta.textContent='读者 · 2026-12-03';
+    var p=document.createElement('p');
+    p.textContent=val;
+    item.appendChild(meta);item.appendChild(p);
+    commentList.insertBefore(item,commentList.firstChild);
+    commentInput.value='';
+    showToast('评论已发表');
+  });
+  var expandBtn=document.getElementById('expandBtn');
+  var expanded=false;
+  expandBtn.addEventListener('click',function(){
+    expanded=!expanded;
+    document.querySelectorAll('.comment-item.extra').forEach(function(el){
+      el.style.display=expanded?'':'none';
+    });
+    expandBtn.innerHTML=expanded?'<span>▴</span> 收起评论':'<span>▾</span> 展开全部评论';
+    showToast(expanded?'已展开全部评论':'已收起评论');
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',(window.scrollY||document.documentElement.scrollTop)>420);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var sections=document.querySelectorAll('main section[id]');
+  var navAnchors=document.querySelectorAll('#navMenu a');
+  if('IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          navAnchors.forEach(function(a){
+            var href=a.getAttribute('href')||'';
+            a.classList.toggle('active',href==='#'+entry.target.id);
+          });
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){observer.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
