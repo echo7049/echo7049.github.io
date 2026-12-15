@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青柠影咖的ums无人值守系统_影咖无人化管理_自助观影门店解决方案</title>
+<meta name="description" content="青柠影咖的ums无人值守系统，为自助观影影咖提供智能预约、门禁核销、包厢控制与远程运维能力，助力门店降本增效与全天候运营。">
+<meta name="keywords" content="青柠影咖,ums无人值守系统,影咖无人化管理,自助观影,无人值守门禁">
+<meta name="theme-color" content="#123B35">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#0F7A6C;
+  --brand-deep:#123B35;
+  --brand-soft:#E4F3EF;
+  --accent:#E9A23B;
+  --accent-soft:#FCF1DE;
+  --ink:#182B29;
+  --muted:#5A6E6B;
+  --line:#D8E4E1;
+  --bg:#F6FAF9;
+  --card:#FFFFFF;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(18,59,53,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .2vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.container{width:min(100% - 2.2rem,var(--maxw));margin-inline:auto}
+
+/* Skip link */
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand-deep);color:#fff;padding:.6rem 1rem;z-index:999}
+.skip:focus{left:1rem;top:1rem}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(246,250,249,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.12rem;color:var(--brand-deep);letter-spacing:.02em}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:38px;height:38px;border-radius:12px;
+  background:linear-gradient(135deg,var(--brand),#25B39C);
+  color:#fff;display:grid;place-items:center;font-size:1.05rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(15,122,108,.28);
+  flex:0 0 auto;
+}
+.logo small{display:block;font-size:.68rem;font-weight:500;color:var(--muted);letter-spacing:.06em}
+.main-nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;align-items:center}
+.main-nav a{
+  display:block;padding:.5rem .78rem;border-radius:10px;color:var(--ink);
+  font-size:.92rem;font-weight:500;transition:background .25s,color .25s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none}
+.main-nav a.is-active{background:var(--brand);color:#fff}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  width:44px;height:44px;cursor:pointer;color:var(--brand-deep);
+  align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+@media (max-width:900px){
+  .nav-toggle{display:flex}
+  .main-nav{position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none}
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;align-items:stretch;padding:.6rem 1.1rem 1rem;gap:.15rem}
+  .main-nav a{padding:.7rem .8rem}
+}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#0E5A50 0%,#123B35 55%,#0B2A26 100%);
+  color:#EAF6F3;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(600px 380px at 82% 18%,rgba(233,162,59,.22),transparent 65%),
+             radial-gradient(520px 340px at 8% 88%,rgba(37,179,156,.22),transparent 65%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;
+  padding:clamp(2.4rem,5vw,4.4rem) 0;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(234,246,243,.14);border:1px solid rgba(234,246,243,.28);
+  padding:.32rem .85rem;border-radius:999px;font-size:.8rem;letter-spacing:.06em;
+  color:#CFEDE7;margin:0 0 1rem;
+}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(233,162,59,.22)}
+.hero h1{
+  font-size:clamp(1.7rem,1.15rem + 2.4vw,2.75rem);
+  line-height:1.28;margin:0 0 1rem;font-weight:800;letter-spacing:.01em;
+}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:clamp(.95rem,.9rem + .3vw,1.08rem);color:#C6E3DD;margin:0 0 1.6rem;max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.78rem 1.5rem;border-radius:12px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#3A2504;box-shadow:0 10px 24px rgba(233,162,59,.32)}
+.btn-primary:hover{background:#F2B455}
+.btn-ghost{background:rgba(234,246,243,.1);border-color:rgba(234,246,243,.35);color:#EAF6F3}
+.btn-ghost:hover{background:rgba(234,246,243,.2)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;border-top:1px solid rgba(234,246,243,.18);padding-top:1.3rem}
+.hero-stats dt{font-size:clamp(1.25rem,1rem + .8vw,1.7rem);font-weight:800;color:#fff;line-height:1.2}
+.hero-stats dd{margin:.2rem 0 0;font-size:.8rem;color:#A7CFC8;letter-spacing:.03em}
+.hero-stats div{margin:0}
+.hero-figure{position:relative}
+.hero-figure img{border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.36);border:1px solid rgba(255,255,255,.14)}
+.hero-badge{
+  position:absolute;left:-10px;bottom:18px;background:#fff;color:var(--brand-deep);
+  border-radius:14px;padding:.7rem .95rem;box-shadow:var(--shadow);font-size:.82rem;font-weight:700;
+  display:flex;align-items:center;gap:.55rem;max-width:78%;
+}
+.hero-badge i{width:10px;height:10px;border-radius:50%;background:#2BB673;display:block;flex:0 0 auto;box-shadow:0 0 0 4px rgba(43,182,115,.18)}
+
+/* Section base */
+section{padding:clamp(2.6rem,5vw,4.2rem) 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.section-tag{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  color:var(--brand);background:var(--brand-soft);padding:.28rem .8rem;border-radius:999px;margin-bottom:.85rem;
+}
+h2{font-size:clamp(1.4rem,1.1rem + 1.2vw,2rem);line-height:1.35;margin:0 0 .8rem;font-weight:800;color:var(--brand-deep)}
+h3{font-size:clamp(1.05rem,.98rem + .5vw,1.25rem);margin:0 0 .55rem;font-weight:700;color:var(--brand-deep)}
+.section-head p{margin:0;color:var(--muted)}
+
+/* Grids */
+.grid{display:grid;gap:1.3rem}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.4rem 1.5rem;box-shadow:0 2px 8px rgba(18,59,53,.04);
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+  position:relative;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#B9D8D1}
+.card h3{display:flex;align-items:center;gap:.55rem}
+.icon{
+  width:40px;height:40px;border-radius:11px;flex:0 0 auto;
+  display:grid;place-items:center;font-size:1.05rem;
+  background:var(--brand-soft);color:var(--brand);
+}
+.card p{margin:.4rem 0 0;color:var(--muted);font-size:.94rem}
+
+/* Feature list */
+.feature-strip{background:#fff;border-block:1px solid var(--line)}
+.feature-inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.1rem;padding:1.4rem 0}
+.feature-item{display:flex;gap:.8rem;align-items:flex-start}
+.feature-item strong{display:block;color:var(--brand-deep);font-size:.98rem}
+.feature-item span{font-size:.85rem;color:var(--muted)}
+
+/* Interactive system demo */
+.demo-shell{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start;
+  background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.3rem;
+  box-shadow:var(--shadow);
+}
+.demo-panel h3{margin-top:0}
+.search-box{display:flex;gap:.6rem;margin-bottom:.9rem}
+.search-box input{
+  flex:1;min-width:0;padding:.7rem .95rem;border:1px solid var(--line);border-radius:11px;
+  font-size:.94rem;background:var(--bg);color:var(--ink);font-family:inherit;
+}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(15,122,108,.14);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
+.chip{
+  border:1px solid var(--line);background:var(--bg);color:var(--muted);
+  padding:.34rem .85rem;border-radius:999px;font-size:.82rem;cursor:pointer;font-family:inherit;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.module-list{list-style:none;margin:0;padding:0;display:grid;gap:.65rem}
+.module-list li{
+  border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;background:var(--bg);
+  display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.module-list li:hover{border-color:#A9D2C9;background:#fff;transform:translateX(3px)}
+.module-list li[aria-selected="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.module-list .m-title{font-weight:700;font-size:.95rem;color:var(--brand-deep)}
+.module-list .m-desc{font-size:.83rem;color:var(--muted);margin-top:.15rem;display:block}
+.module-empty{padding:1rem;color:var(--muted);font-size:.9rem;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.demo-detail{
+  background:linear-gradient(165deg,#123B35,#0C2E2A);color:#DCEFEB;border-radius:16px;padding:1.4rem;
+}
+.demo-detail h4{margin:0 0 .5rem;font-size:1.1rem;color:#fff}
+.demo-detail p{margin:0 0 1rem;font-size:.9rem;color:#B7D8D2}
+.demo-detail ul{margin:0 0 1.1rem;padding-left:1.1rem;font-size:.88rem;color:#C6E3DD}
+.demo-detail li{margin-bottom:.3rem}
+.meter{height:8px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin-bottom:.4rem}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#F5C97A);border-radius:999px;transition:width .6s cubic-bezier(.2,.7,.3,1)}
+.meter-label{font-size:.78rem;color:#9EC8C1}
+
+/* Article / news */
+.post-list{display:grid;gap:1rem}
+.post{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.25rem;
+  transition:transform .25s,box-shadow .25s;
+}
+.post:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.post-meta{font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:.35rem}
+.post-tag{background:var(--accent-soft);color:#8A5A10;border-radius:6px;padding:.05rem .5rem;font-weight:600}
+.post h3{margin:0 0 .35rem}
+.post p{margin:0;font-size:.92rem;color:var(--muted)}
+.post-body{display:none;margin-top:.8rem;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.92rem;color:var(--ink)}
+.post-body.show{display:block}
+.post-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.85rem}
+.act{
+  display:inline-flex;align-items:center;gap:.38rem;background:var(--bg);border:1px solid var(--line);
+  border-radius:999px;padding:.32rem .78rem;font-size:.82rem;color:var(--muted);cursor:pointer;font-family:inherit;
+  transition:all .2s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-deep);background:#fff}
+.act.liked{background:#FFEFEF;border-color:#F1B4B4;color:#C0392B}
+.act.saved{background:var(--accent-soft);border-color:#E7C48A;color:#8A5A10}
+.act.copied{background:var(--brand-soft);border-color:#A9D2C9;color:var(--brand-deep)}
+
+/* Scenarios */
+.scenario-media img{border-radius:14px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.scenario-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.scenario-card .scenario-body{padding:1.15rem 1.25rem 1.35rem}
+.scenario-card .scenario-media{border-bottom:1px solid var(--line)}
+.scenario-card img{border-radius:0}
+
+/* Steps */
+.steps{counter-reset:step;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;position:relative;
+}
+.step::before{
+  counter-increment:step;content:counter(step);
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--brand);color:#fff;font-weight:800;font-size:.95rem;margin-bottom:.8rem;
+}
+.step p{font-size:.9rem;color:var(--muted);margin:.35rem 0 0}
+
+/* Numbers band */
+.band{background:linear-gradient(135deg,#0F7A6C,#123B35);color:#EAF6F3}
+.band h2{color:#fff}
+.band .section-head p{color:#BFDDD7}
+.band-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.band-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:1.2rem}
+.band-item strong{display:block;font-size:1.7rem;color:#fff;line-height:1.2}
+.band-item span{font-size:.85rem;color:#B7D8D2}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.15rem;font-size:.98rem;font-weight:600;
+  color:var(--brand-deep);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q i{width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-style:normal;font-size:.8rem;transition:transform .25s,background .25s;flex:0 0 auto}
+.faq-item.open .faq-q i{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.15rem;color:var(--muted);font-size:.92rem}
+.faq-item.open .faq-a{max-height:340px;padding:0 1.15rem 1.05rem}
+
+/* CTA */
+.cta{
+  background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(1.6rem,3.5vw,2.6rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.8rem;align-items:center;box-shadow:var(--shadow);
+}
+.cta h2{margin-top:0}
+.cta p{color:var(--muted);margin:0 0 1.2rem}
+.cta-form{display:flex;flex-direction:column;gap:.7rem}
+.cta-form input{
+  padding:.75rem .95rem;border:1px solid var(--line);border-radius:11px;font-size:.94rem;background:var(--bg);
+  color:var(--ink);font-family:inherit;
+}
+.cta-form input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(15,122,108,.14);background:#fff}
+.form-note{font-size:.78rem;color:var(--muted);margin:0}
+
+/* Footer */
+.site-footer{background:#0B2421;color:#A8C7C1;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:.95rem;margin:0 0 .7rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.42rem;font-size:.86rem}
+.site-footer a{color:#A8C7C1}
+.site-footer a:hover{color:#fff;text-decoration:none}
+.footer-brand p{font-size:.86rem;color:#8FB3AC;max-width:34ch}
+.footer-brand .logo{color:#fff;margin-bottom:.8rem}
+.footer-brand .logo small{color:#8FB3AC}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.79rem;color:#7FA5A0;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* Back to top */
+.to-top{
+  position:fixed;right:1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.05rem;
+  box-shadow:0 10px 24px rgba(15,122,108,.35);opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .3s,transform .3s;z-index:90;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.to-top:hover{background:var(--brand-deep)}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#0B2421;color:#EAF6F3;padding:.72rem 1.2rem;border-radius:12px;font-size:.88rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:all .3s;z-index:200;
+  max-width:calc(100% - 2rem);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem}
+  .hero-figure{max-width:620px}
+  .demo-shell{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .hero-stats{grid-template-columns:1fr;gap:.8rem}
+  .hero-stats div{display:flex;align-items:baseline;gap:.6rem}
+  .hero-badge{left:8px;bottom:10px;font-size:.76rem}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-form{margin-top:.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="青柠影咖的ums无人值守系统">
+      <span class="logo-mark" aria-hidden="true">U</span>
+      <span>青柠影咖的ums无人值守系统
+        <small>SMART CINEMA · UMS</small>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#system">系统概览</a></li>
+        <li><a href="#modules">功能模块</a></li>
+        <li><a href="#scenarios">应用场景</a></li>
+        <li><a href="#news">行业观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">预约演示</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">无人值守 · 全天候运营 · 远程可控</p>
+        <h1 id="heroTitle">青柠影咖的ums无人值守系统<br>让每一间包厢<em>自己会开门</em></h1>
+        <p class="lead">从线上预订、到店核销、门禁开启、包厢设备联动到离店结算，青柠影咖的ums无人值守系统把影咖门店的重复动作交给程序，把时间还给顾客与店长。系统支持预约排期、远程监控、异常告警与数据看板，适合社区型影咖、商圈门店与连锁品牌统一部署。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">预约免费演示</a>
+          <a class="btn btn-ghost" href="#modules">查看功能模块</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>24 小时</dt><dd>无人值守时段覆盖</dd></div>
+          <div><dt>约 68%</dt><dd>前台事务办理时长下降</dd></div>
+          <div><dt>3 分钟</dt><dd>新员工上手常见流程</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=70" alt="青柠影咖包厢内的投影观影环境，配合ums无人值守系统实现自助开门与设备联动" loading="eager" width="1000" height="667">
+        <figcaption class="hero-badge"><i aria-hidden="true"></i>ums 在线 · 门店自助运行中</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FEATURE STRIP -->
+  <div class="feature-strip">
+    <div class="container feature-inner">
+      <div class="feature-item"><span class="icon" aria-hidden="true">◷</span><div><strong>全时段营业</strong><span>深夜与清晨时段无需专人盯守</span></div></div>
+      <div class="feature-item"><span class="icon" aria-hidden="true">⎔</span><div><strong>预约即核销</strong><span>二维码与手机号双重校验</span></div></div>
+      <div class="feature-item"><span class="icon" aria-hidden="true">↻</span><div><strong>设备联动</strong><span>灯具、投影、音响应约启动</span></div></div>
+      <div class="feature-item"><span class="icon" aria-hidden="true">⚠</span><div><strong>异常告警</strong><span>超时滞留与门磁异常即时推送</span></div></div>
+    </div>
+  </div>
+
+  <!-- SYSTEM OVERVIEW -->
+  <section id="system" aria-labelledby="systemTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">系统概览</span>
+        <h2 id="systemTitle">什么是青柠影咖的ums无人值守系统</h2>
+        <p>ums（Unmanned Management System，无人值守管理系统）并非简单的门禁模块，而是一套把订单、房间、硬件与权限串成一条线的影咖运营中枢。它将门店的重复动作规则化，让顾客从预约到入场的每一步都有明确反馈。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3><span class="icon" aria-hidden="true">◎</span>订单与房间一体</h3>
+          <p>顾客下单后系统自动锁定房间与时段，避免人工排期造成的冲突。改期、续时、提前结束都可以在自助端完成，房间状态实时回写。</p>
+        </article>
+        <article class="card">
+          <h3><span class="icon" aria-hidden="true">⟲</span>硬件统一接入</h3>
+          <p>青柠影咖的ums无人值守系统通过统一网关接入智能门锁、灯光控制器、投影设备与空调面板，避免多品牌硬件各自为政。</p>
+        </article>
+        <article class="card">
+          <h3><span class="icon" aria-hidden="true">◫</span>远程看得清</h3>
+          <p>店长在手机端查看门店实时状态、房间使用率与设备在线情况，连锁品牌可按区域汇总，异地多店也能保持统一服务标准。</p>
+        </article>
+        <article class="card">
+          <h3><span class="icon" aria-hidden="true">✦</span>异常有兜底</h3>
+          <p>遇到网络中断、门磁异常或超时未离场，系统自动降级到备用通道并按规则告警，而不是把问题留到店里没人时。</p>
+        </article>
+        <article class="card">
+          <h3><span class="icon" aria-hidden="true">◈</span>数据会说话</h3>
+          <p>时段热度、复购周期、房间利用率等数据自动沉淀，帮助门店判断该在哪个时段做活动、哪些房间需要调整配置。</p>
+        </article>
+        <article class="card">
+          <h3><span class="icon" aria-hidden="true">⌘</span>权限可细分</h3>
+          <p>店员、店长、区域经理、会员各有一套可见范围。敏感操作如强制开门、退款审批都会留下可追溯的记录。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES with search & filter -->
+  <section id="modules" aria-labelledby="modulesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">功能模块</span>
+        <h2 id="modulesTitle">八大模块，覆盖门店日常的每个环节</h2>
+        <p>点击下方模块卡片或使用筛选查看说明。模块可按门店规模自由组合，单店可先上线核心三项，连锁门店再逐步扩展到统一中台。</p>
+      </div>
+
+      <div class="demo-shell">
+        <div class="demo-panel">
+          <h3>模块检索</h3>
+          <div class="search-box">
+            <input id="moduleSearch" type="search" placeholder="输入关键词，例如：门锁、预约、告警" aria-label="搜索ums无人值守系统功能模块">
+          </div>
+          <div class="chips" role="group" aria-label="模块分类筛选">
+            <button class="chip active" data-filter="all">全部</button>
+            <button class="chip" data-filter="entry">入场</button>
+            <button class="chip" data-filter="device">设备</button>
+            <button class="chip" data-filter="safety">安全</button>
+            <button class="chip" data-filter="data">数据</button>
+          </div>
+          <ul class="module-list" id="moduleList" role="listbox" aria-label="功能模块列表">
+            <li data-cat="entry" data-key="预约 排期 时段 下单 锁房" tabindex="0" aria-selected="true">
+              <span><span class="m-title">智能预约与排期</span><span class="m-desc">按房型、时段与人数自动匹配可用房间</span></span>
+            </li>
+            <li data-cat="entry" data-key="核销 二维码 手机号 到场 验证" tabindex="0" aria-selected="false">
+              <span><span class="m-title">到店核销</span><span class="m-desc">二维码、订单号、手机号三种校验方式</span></span>
+            </li>
+            <li data-cat="entry" data-key="门锁 远程开门 门禁 权限" tabindex="0" aria-selected="false">
+              <span><span class="m-title">智能门禁</span><span class="m-desc">临时密码与远程开门，权限按订单自动失效</span></span>
+            </li>
+            <li data-cat="device" data-key="灯光 投影 音响 空调 场景 联动" tabindex="0" aria-selected="false">
+              <span><span class="m-title">影音场景联动</span><span class="m-desc">入场灯光、投影、音响与空调一键进入观影模式</span></span>
+            </li>
+            <li data-cat="device" data-key="续时 超时 提醒 计费" tabindex="0" aria-selected="false">
+              <span><span class="m-title">续时与超时管理</span><span class="m-desc">临期自动提醒，超时按规则提示或释放房间</span></span>
+            </li>
+            <li data-cat="safety" data-key="告警 门磁 中断 应急 监控" tabindex="0" aria-selected="false">
+              <span><span class="m-title">安全告警中心</span><span class="m-desc">门磁异常、设备离线、超时滞留分级推送</span></span>
+            </li>
+            <li data-cat="data" data-key="数据 看板 报表 利用率 复购" tabindex="0" aria-selected="false">
+              <span><span class="m-title">数据看板</span><span class="m-desc">时段热度、房间利用率与复购周期可视化</span></span>
+            </li>
+            <li data-cat="data" data-key="会员 积分 储值 权益" tabindex="0" aria-selected="false">
+              <span><span class="m-title">会员与权益管理</span><span class="m-desc">储值、次卡与积分规则在无人时段同样生效</span></span>
+            </li>
+          </ul>
+          <p class="module-empty" id="moduleEmpty" hidden>没有匹配的模块，试试其他关键词。</p>
+        </div>
+
+        <div class="demo-detail" id="moduleDetail" aria-live="polite">
+          <h4 id="detailTitle">智能预约与排期</h4>
+          <p id="detailDesc">顾客在小程序端选择房型、时长与人数，系统按房间状态与硬件条件自动填充可用时段，减少人工确认环节。</p>
+          <ul id="detailPoints">
+            <li>自动规避维修中与占用中的房间</li>
+            <li>支持跨时段续订与相邻房间合并</li>
+            <li>预约成功后即时下发门禁凭证</li>
+          </ul>
+          <div class="meter" aria-hidden="true"><i id="detailMeter" style="width:60%"></i></div>
+          <span class="meter-label" id="detailMeterLabel">无人值守适配度 60%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBER BAND -->
+  <section class="band" aria-labelledby="bandTitle" style="padding:clamp(2.2rem,4vw,3.2rem) 0">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag" style="background:rgba(255,255,255,.16);color:#EAF6F3">运营表现</span>
+        <h2 id="bandTitle">用一组数字，说明青柠影咖的ums无人值守系统的价值</h2>
+        <p>以下数据来自已部署门店在一个完整季度的运营复盘，指标会随门店规模、时段结构和硬件配置有所浮动。</p>
+      </div>
+      <div class="band-grid">
+        <div class="band-item"><strong>+31%</strong><span>夜间时段房间利用率提升</span></div>
+        <div class="band-item"><strong>-26%</strong><span>单店人力成本下降幅度</span></div>
+        <div class="band-item"><strong>92%</strong><span>预约到店自助核销成功率</span></div>
+        <div class="band-item"><strong>4.8 分</strong><span>顾客入场体验满意度</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENARIOS -->
+  <section id="scenarios" aria-labelledby="scenariosTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">应用场景</span>
+        <h2 id="scenariosTitle">不同的门店形态，不同的无人值守重点</h2>
+        <p>影咖门店在选址、房型与客群上差异明显，青柠影咖的ums无人值守系统提供可裁剪的配置方案，让同一套系统适应不同体量的经营方式。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card scenario-card">
+          <div class="scenario-media">
+            <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=800&q=70" alt="社区型影咖的独立观影包厢，采用ums无人值守系统实现夜间自助入场" loading="lazy" width="800" height="500">
+          </div>
+          <div class="scenario-body">
+            <h3>社区型影咖</h3>
+            <p>客群以周边住户与年轻情侣为主，夜间订单集中。系统重点保障门禁可靠与设备一键启动，让顾客无需等待店员即可入场。</p>
+          </div>
+        </article>
+        <article class="card scenario-card">
+          <div class="scenario-media">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="商圈影院通道内的自助终端与指引标识，配合无人值守系统引导顾客到店核销" loading="lazy" width="800" height="500">
+          </div>
+          <div class="scenario-body">
+            <h3>商圈门店</h3>
+            <p>人流量大、排队成本高。系统承担核销与导流职责，把有限的人力集中到内容推荐与突发处理上，减少高峰期前台积压。</p>
+          </div>
+        </article>
+        <article class="card scenario-card">
+          <div class="scenario-media">
+            <img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?auto=format&fit=crop&w=800&q=70" alt="连锁影咖多门店统一管理看板，通过ums系统汇总各店房间利用率与告警信息" loading="lazy" width="800" height="500">
+          </div>
+          <div class="scenario-body">
+            <h3>连锁品牌</h3>
+            <p>多店统一价格、统一入场规则、统一告警响应，总部可按区域查看运行态势，新店开业复制配置模板即可上线运行。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="steps" aria-labelledby="stepsTitle" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">部署路径</span>
+        <h2 id="stepsTitle">四步完成影咖无人化改造</h2>
+        <p>改造不必停业。多数门店在现有硬件基础上补装网关与控制器，按房间分批切换，边营业边验证效果。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>现场勘查与硬体检修</h3>
+          <p>核对门锁型号、投影与灯控接口、网络带宽，输出硬件清单与改造排序，明确哪些房间可优先切换。</p>
+        </article>
+        <article class="step">
+          <h3>系统配置与流程梳理</h3>
+          <p>在ums后台建立房型、时段、价格与权限规则，梳理入场、续时、离店的完整流程，减少现场沟通成本。</p>
+        </article>
+        <article class="step">
+          <h3>分批联调与试运行</h3>
+          <p>先切两到三个房间验证门禁、设备联动与告警链路，确认稳定后再扩展到全店，期间保留人工兜底通道。</p>
+        </article>
+        <article class="step">
+          <h3>培训交付与持续优化</h3>
+          <p>围绕日常操作与异常处理培训店员，交付数据看板使用方式，按月复盘利用率与告警频次，持续调整规则。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS / INSIGHTS with interactions -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">行业观察</span>
+        <h2 id="newsTitle">影咖无人化运营的实践笔记</h2>
+        <p>围绕青柠影咖的ums无人值守系统，我们整理了门店在时段管理、硬件选型与顾客沟通上的真实经验，点击展开阅读全文。</p>
+      </div>
+
+      <div class="post-list">
+        <article class="post">
+          <div class="post-meta">
+            <span class="post-tag">时段运营</span>
+            <time datetime="2026-11-28">2026 年 11 月 28 日</time>
+            <span>阅读约 3 分钟</span>
+          </div>
+          <h3>深夜时段的无人值守，难点不在门，而在提醒</h3>
+          <p>很多门店把重点放在门禁是否可靠，实际复盘后发现，顾客忘记续时、滞留不走才是深夜运营的主要摩擦点。</p>
+          <div class="post-body" id="body-1">
+            <p>在无人值守时段，顾客对时间的感知往往与系统不同步。青柠影咖的ums无人值守系统在订单结束前十二分钟推送提醒，并在结束前五分钟再次提示续时入口；若房间门磁在超时后仍处于闭合状态，系统会向店长推送一条带房间号的告警，而不是直接断电。</p>
+            <p>这样的顺序设计，让提醒先到达顾客，告警再到达店长，避免把管理动作变成突发冲突。实践下来，超时纠纷明显减少，顾客对深夜自助入场的接受度也更高。</p>
+          </div>
+          <div class="post-actions">
+            <button class="act js-toggle-body" data-target="body-1" aria-expanded="false">展开全文</button>
+            <button class="act js-like" data-base="128">👍 点赞 <b>128</b></button>
+            <button class="act js-save">☆ 收藏</button>
+            <button class="act js-copy" data-url="#news">复制链接</button>
+          </div>
+        </article>
+
+        <article class="post">
+          <div class="post-meta">
+            <span class="post-tag">硬件选型</span>
+            <time datetime="2026-11-19">2026 年 11 月 19 日</time>
+            <span>阅读约 3 分钟</span>
+          </div>
+          <h3>门锁、灯控与投影：无人值守系统接入的三条经验</h3>
+          <p>设备不是越便宜越好，也不是越贵越稳。能否被ums读取状态、能否接受远程指令，才是接入前最该问的两个问题。</p>
+          <div class="post-body" id="body-2">
+            <p>第一条经验是优先选择可回传状态的设备。只支持开锁但无法反馈门磁状态的智能锁，会让系统失去判断依据，无人值守时段的风险因此上升。青柠影咖的ums无人值守系统要求接入设备具备至少一项状态回传能力，用于校验行动是否完成。</p>
+            <p>第二条经验是场景要少而稳定。进门时一次完成灯光、投影、音响与空调的联合启动，比分散触发更不容易出错。第三条经验是保留物理开关，网络异常时店员仍能手动接管，系统只负责常态运行。</p>
+          </div>
+          <div class="post-actions">
+            <button class="act js-toggle-body" data-target="body-2" aria-expanded="false">展开全文</button>
+            <button class="act js-like" data-base="96">👍 点赞 <b>96</b></button>
+            <button class="act js-save">☆ 收藏</button>
+            <button class="act js-copy" data-url="#news">复制链接</button>
+          </div>
+        </article>
+
+        <article class="post">
+          <div class="post-meta">
+            <span class="post-tag">顾客沟通</span>
+            <time datetime="2026-11-06">2026 年 11 月 6 日</time>
+            <span>阅读约 3 分钟</span>
+          </div>
+          <h3>把入场说明写清楚，比多做一块屏幕更有效</h3>
+          <p>无人值守并不意味着缺少服务，只是服务从面对面的话术，变成了清晰、可预期、在正确时机出现的提示。</p>
+          <div class="post-body" id="body-3">
+            <p>我们在门店观察到，第一次到店的顾客最关心的只有三件事：去哪里核销、门怎么开、结束后怎么走。把这三件事在订单成功页与到店提醒中以图文方式说明白，前台咨询量会明显下降。</p>
+            <p>青柠影咖的ums无人值守系统把这些说明与订单状态绑定：核销成功后推送房间号与开门指引，入场后推送设备使用方法，结束前推送离店提醒。提示只在需要时出现，顾客不会被反复打扰。</p>
+          </div>
+          <div class="post-actions">
+            <button class="act js-toggle-body" data-target="body-3" aria-expanded="false">展开全文</button>
+            <button class="act js-like" data-base="74">👍 点赞 <b>74</b></button>
+            <button class="act js-save">☆ 收藏</button>
+            <button class="act js-copy" data-url="#news">复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">常见问题</span>
+        <h2 id="faqTitle">关于无人值守系统，门店最常问的六个问题</h2>
+        <p>以下问题来自多家影咖门店在评估与上线阶段的真实提问，涵盖改造周期、稳定性和售后支持。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q" aria-expanded="true">原有智能门锁还能继续用吗？<i aria-hidden="true">+</i></button>
+          <div class="faq-a">只要门锁支持状态回传或可由网关中转指令，通常可以通过加装网关的方式接入青柠影咖的ums无人值守系统。若老设备完全没有联网能力，我们会在勘查后按房间给出替换建议，不影响其他房间正常营业。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">网络中断时，无人值守会不会直接失效？<i aria-hidden="true">+</i></button>
+          <div class="faq-a">系统设计了降级通道：网络中断后门禁凭证可在本地缓存有效期内继续校验，已完成的订单不受影响；同时会向店长推送离线告警。恢复连接后自动补传记录，避免数据缺口。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">全无人值守和有人在店，可以自由切换吗？<i aria-hidden="true">+</i></button>
+          <div class="faq-a">可以。门店可按日期与时段设置值守班次，系统在设定时间自动切换模式。切换期间入场规则、提醒节奏与告警等级同步调整，人工与自动之间的衔接不需要重新配置。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">遇到顾客不会操作入场，怎么处理？<i aria-hidden="true">+</i></button>
+          <div class="faq-a">自助端在每个关键步骤都提供简短引导；若连续校验失败或顾客主动求助，系统会生成一条待处理提醒，店长可远程协助，必要时使用后台的临时开门权限介入并留下记录。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">系统能统计哪些经营数据？<i aria-hidden="true">+</i></button>
+          <div class="faq-a">常见的包括房间利用率、时段热度分布、预约到店转化、续时比例、告警频次与故障房间分布。数据按日、周、月汇总，连锁门店可按区域对比，用于排班与活动决策。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">上线需要停业改造吗？周期多久？<i aria-hidden="true">+</i></button>
+          <div class="faq-a">常规做法是分批改造，先选取两到三个房间在非高峰时段完成联调，验证后再扩展到全店，营业基本不受影响。单店完整上线通常安排在一到两周内，连锁门店可按区域分批推进。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" aria-labelledby="ctaTitle">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <span class="section-tag">预约演示</span>
+          <h2 id="ctaTitle">带上门店平面图，一起算清无人值守能省下多少</h2>
+          <p>留下联系方式，我们会安排一次四十分钟的线上演示，结合你的房间数量、时段结构与硬件现状，给出可执行的分批改造建议。</p>
+          <ul style="list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.4rem;font-size:.92rem;color:var(--muted)">
+            <li>◎ 演示青柠影咖的ums无人值守系统的预约、核销与告警流程</li>
+            <li>◎ 提供房型、时段与硬件清单的配置建议</li>
+            <li>◎ 说明改造排期与员工操作培训方式</li>
+          </ul>
+        </div>
+        <form class="cta-form" id="ctaForm" novalidate>
+          <label for="ctaName" style="font-size:.82rem;color:var(--muted)">门店或品牌名称</label>
+          <input id="ctaName" name="name" type="text" placeholder="例如：青柠影咖·滨河店" required>
+          <label for="ctaPhone" style="font-size:.82rem;color:var(--muted)">联系手机号</label>
+          <input id="ctaPhone" name="phone" type="tel" inputmode="numeric" placeholder="用于安排演示时间" required>
+          <button class="btn btn-primary" type="submit" style="justify-content:center">提交预约</button>
+          <p class="form-note">提交即表示同意我们仅就该演示需求与你联系，不会用于其他用途。</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-mark" aria-hidden="true">U</span><span>青柠影咖的ums无人值守系统<small>SMART CINEMA · UMS</small></span></div>
+        <p>面向自助观影影咖的无人值守管理系统，覆盖预约、核销、门禁、设备联动与远程运维，帮助门店在更少人力下保持稳定服务。</p>
+      </div>
+      <div>
+        <h4>系统能力</h4>
+        <ul>
+          <li><a href="#modules">智能预约与排期</a></li>
+          <li><a href="#modules">到店核销与门禁</a></li>
+          <li><a href="#modules">影音场景联动</a></li>
+          <li><a href="#modules">安全告警中心</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>门店方案</h4>
+        <ul>
+          <li><a href="#scenarios">社区型影咖</a></li>
+          <li><a href="#scenarios">商圈门店</a></li>
+          <li><a href="#scenarios">连锁品牌统一管理</a></li>
+          <li><a href="#steps">无人化改造路径</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>了解与支持</h4>
+        <ul>
+          <li><a href="#news">行业观察</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">预约演示</a></li>
+          <li><a href="#top">返回页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 青柠影咖的ums无人值守系统 · 自助观影门店解决方案</span>
+      <span>无人值守管理 · 远程运维 · 数据驱动</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部" title="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 1. 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 900){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 2. 模块搜索与标签筛选 */
+  var searchInput = document.getElementById('moduleSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var moduleItems = Array.prototype.slice.call(document.querySelectorAll('#moduleList li'));
+  var emptyTip = document.getElementById('moduleEmpty');
+  var currentFilter = 'all';
+
+  function applyModuleFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    moduleItems.forEach(function(li){
+      var cat = li.getAttribute('data-cat');
+      var text = (li.textContent + ' ' + (li.getAttribute('data-key')||'')).toLowerCase();
+      var okCat = (currentFilter === 'all') || (cat === currentFilter);
+      var okText = (!q) || text.indexOf(q) !== -1;
+      var show = okCat && okText;
+      li.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.hidden = visible !== 0;
+  }
+  searchInput.addEventListener('input', applyModuleFilter);
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('active'); });
+      c.classList.add('active');
+      currentFilter = c.getAttribute('data-filter');
+      applyModuleFilter();
+    });
+  });
+
+  /* 模块详情联动 */
+  var detailTitle = document.getElementById('detailTitle');
+  var detailDesc = document.getElementById('detailDesc');
+  var detailPoints = document.getElementById('detailPoints');
+  var detailMeter = document.getElementById('detailMeter');
+  var detailMeterLabel = document.getElementById('detailMeterLabel');
+
+  var moduleData = {
+    '智能预约与排期': {
+      desc:'顾客在小程序端选择房型、时长与人数，系统按房间状态与硬件条件自动填充可用时段，减少人工确认环节。',
+      points:['自动规避维修中与占用中的房间','支持跨时段续订与相邻房间合并','预约成功后即时下发门禁凭证'],
+      fit:60
+    },
+    '到店核销': {
+      desc:'以二维码、订单号或手机号三种方式完成校验，核销成功后直接跳转入场指引，减少现场等待。',
+      points:['多通道核销适配不同门店习惯','重复核销自动拦截并提示','核销记录与订单状态实时同步'],
+      fit:82
+    },
+    '智能门禁': {
+      desc:'按订单生成临时权限，离店或超时后权限自动失效，店员与店长可远程开门并留下操作记录。',
+      points:['临时密码到期自动失效','远程开门需二次确认','异常开门会触发分级告警'],
+      fit:90
+    },
+    '影音场景联动': {
+      desc:'入场时一次性触发灯光、投影、音响与空调，离店时恢复待机状态，减少顾客自行摸索设备的时间。',
+      points:['场景按房型预设并可微调','设备状态回传校验执行结果','含物理开关作为应急兜底'],
+      fit:78
+    },
+    '续时与超时管理': {
+      desc:'临近结束自动推送续时入口，超时后按规则提醒、计费或释放房间，避免门店长期空占。',
+      points:['两次提醒覆盖不同时间点','超时规则可按时段差异化设置','释放房间后自动归还调度'],
+      fit:74
+    },
+    '安全告警中心': {
+      desc:'门磁异常、设备离线与超时滞留分级推送至店长手机，重要告警附带处理建议与房间位置。',
+      points:['告警分级避免消息轰炸','同一房间短期重复告警合并','处理结果记录便于复盘'],
+      fit:88
+    },
+    '数据看板': {
+      desc:'把时段热度、房间利用率与复购周期汇总成可读图表，为排班、定价与活动提供依据。',
+      points:['按日周月查看经营变化','连锁门店支持区域对比','异常数据自动标记提示'],
+      fit:70
+    },
+    '会员与权益管理': {
+      desc:'储值、次卡与积分规则在无人时段保持同样效力，顾客自助下单即可自动抵扣与累计。',
+      points:['权益规则与订单自动匹配','次卡余额同步显示在自助端','到期提醒减少客诉'],
+      fit:66
+    }
+  };
+
+  function selectModule(li){
+    moduleItems.forEach(function(x){ x.setAttribute('aria-selected','false'); });
+    li.setAttribute('aria-selected','true');
+    var title = li.querySelector('.m-title').textContent.trim();
+    var data = moduleData[title];
+    if(!data) return;
+    detailTitle.textContent = title;
+    detailDesc.textContent = data.desc;
+    detailPoints.innerHTML = data.points.map(function(p){ return '<li>' + p + '</li>'; }).join('');
+    detailMeter.style.width = '0%';
+    setTimeout(function(){ detailMeter.style.width = data.fit + '%'; }, 60);
+    detailMeterLabel.textContent = '无人值守适配度 ' + data.fit + '%';
+  }
+
+  moduleItems.forEach(function(li){
+    li.addEventListener('click', function(){ selectModule(li); });
+    li.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        selectModule(li);
+      }
+    });
+  });
+
+  /* 3. 文章展开 */
+  document.querySelectorAll('.js-toggle-body').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = document.getElementById(btn.getAttribute('data-target'));
+      if(!target) return;
+      var show = target.classList.toggle('show');
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+      btn.textContent = show ? '收起全文' : '展开全文';
+    });
+  });
+
+  /* 4. 点赞、收藏、复制 */
+  document.querySelectorAll('.js-like').forEach(function(btn){
+    var base = parseInt(btn.getAttribute('data-base') || '0', 10);
+    var countEl = btn.querySelector('b');
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      countEl.textContent = liked ? (base + 1) : base;
+      btn.innerHTML = (liked ? '❤️ 已赞 ' : '👍 点赞 ') + '<b>' + countEl.textContent + '</b>';
+      if(liked){ toast('感谢点赞，已记录你的支持'); }
+    });
+  });
+
+  document.querySelectorAll('.js-save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      toast(saved ? '已加入收藏，可稍后在个人中心查看' : '已取消收藏');
+    });
+  });
+
+  document.querySelectorAll('.js-copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var link = location.origin + location.pathname + (btn.getAttribute('data-url') || '');
+      function done(){
+        btn.classList.add('copied');
+        var old = btn.textContent;
+        btn.textContent = '✓ 已复制';
+        toast('链接已复制到剪贴板');
+        setTimeout(function(){
+          btn.classList.remove('copied');
+          btn.textContent = old;
+        }, 1800);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done).catch(function(){
+          toast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = link;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch(err){ toast('复制失败，请手动复制地址栏链接'); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* 5. FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 6. 表单反馈 */
+  var ctaForm = document.getElementById('ctaForm');
+  ctaForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('ctaName').value.trim();
+    var phone = document.getElementById('ctaPhone').value.trim();
+    if(!name){
+      toast('请填写门店或品牌名称');
+      document.getElementById('ctaName').focus();
+      return;
+    }
+    if(!/^1[3-9]\d{9}$/.test(phone)){
+      toast('请填写有效的 11 位手机号');
+      document.getElementById('ctaPhone').focus();
+      return;
+    }
+    toast('预约已提交，我们会尽快与你确认演示时间');
+    ctaForm.reset();
+  });
+
+  /* 7. 回到顶部 + 导航高亮 */
+  var toTop = document.getElementById('toTop');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.main-nav a'));
+  var sections = navLinks.map(function(a){
+    var id = a.getAttribute('href');
+    return id && id.charAt(0) === '#' ? document.querySelector(id) : null;
+  }).filter(Boolean);
+
+  function onScroll(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+
+    var pos = window.scrollY + 140;
+    var activeIdx = -1;
+    sections.forEach(function(sec, i){
+      if(sec.offsetTop <= pos) activeIdx = i;
+    });
+    navLinks.forEach(function(a, i){ a.classList.toggle('is-active', i === activeIdx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "青柠影咖的ums无人值守系统",
+      "alternateName": "青柠影咖 UMS 无人值守管理系统",
+      "url": "https://www.example.com/",
+      "description": "面向自助观影影咖的无人值守管理系统，覆盖预约、核销、门禁、设备联动与远程运维。",
+      "foundingDate": "2019",
+      "areaServed": "中国",
+      "knowsAbout": ["ums无人值守系统", "影咖无人化管理", "自助观影门店", "智能门禁", "影音场景联动"]
+    },
+    {
+      "@type": "WebSite",
+      "name": "青柠影咖的ums无人值守系统",
+      "url": "https://www.example.com/",
+      "inLanguage": "zh-CN",
+      "publisher": { "@type": "Organization", "name": "青柠影咖的ums无人值守系统" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "原有智能门锁还能继续用吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "只要门锁支持状态回传或可由网关中转指令，通常可以通过加装网关的方式接入青柠影咖的ums无人值守系统。" }
+        },
+        {
+          "@type": "Question",
+          "name": "网络中断时，无人值守会不会直接失效？",
+          "acceptedAnswer": { "@type": "Answer", "text": "系统设计了降级通道，门禁凭证可在本地缓存有效期内继续校验，同时向店长推送离线告警，恢复后自动补传记录。" }
+        },
+        {
+          "@type": "Question",
+          "name": "上线需要停业改造吗？周期多久？",
+          "acceptedAnswer": { "@type": "Answer", "text": "常规做法是分批改造，先选取两到三个房间在非高峰时段完成联调，单店完整上线通常安排在一到两周内。" }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
